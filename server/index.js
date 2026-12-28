@@ -113,8 +113,10 @@ createServer(async (request, response) => {
       skipConflicts = false,
     } = JSON.parse(raw);
 
+    const cleanTitle = typeof title === 'string' ? title.trim() : '';
+    const cleanOwner = typeof owner === 'string' ? owner.trim() : '';
     const isValidDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
-    if (!roomId || !owner || !title || !isValidDate || !startTime || !endTime || endTime <= startTime) {
+    if (!roomId || !cleanOwner || !cleanTitle || !isValidDate || !startTime || !endTime || endTime <= startTime) {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
 
@@ -126,7 +128,7 @@ createServer(async (request, response) => {
       const clash = clashStmt.get(roomId, date, endTime, startTime);
       if (clash) return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
       db.prepare("INSERT INTO bookings (room_id, owner, title, date, start_time, end_time, status) VALUES (?, ?, ?, ?, ?, ?, 'booked')").run(
-        roomId, owner, title, date, startTime, endTime,
+        roomId, cleanOwner, cleanTitle, date, startTime, endTime,
       );
       return send(response, 201, {ok: true});
     }
@@ -166,7 +168,7 @@ createServer(async (request, response) => {
     db.exec('BEGIN');
     try {
       for (const availableDate of availableDates) {
-        insertStmt.run(roomId, owner, title, availableDate, startTime, endTime, seriesId);
+        insertStmt.run(roomId, cleanOwner, cleanTitle, availableDate, startTime, endTime, seriesId);
       }
       db.exec('COMMIT');
     } catch (error) {
