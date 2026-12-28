@@ -1,0 +1,91 @@
+﻿
+> test
+> node --test
+
+TAP version 13
+# Subtest: B01: đặt được một lịch đơn hợp lệ, lưu trạng thái booked và chiếm khung giờ phòng
+ok 1 - B01: đặt được một lịch đơn hợp lệ, lưu trạng thái booked và chiếm khung giờ phòng
+  ---
+  duration_ms: 451.0829
+  type: 'test'
+  ...
+# Subtest: B02: từ chối đặt trùng đúng giờ hoặc chồng giờ cùng phòng, cho phép đặt nối tiếp
+ok 2 - B02: từ chối đặt trùng đúng giờ hoặc chồng giờ cùng phòng, cho phép đặt nối tiếp
+  ---
+  duration_ms: 47.4312
+  type: 'test'
+  ...
+# Subtest: B03: từ chối dữ liệu đầu vào không hợp lệ (giờ ngược, giờ bằng nhau, ngày sai định dạng)
+not ok 3 - B03: từ chối dữ liệu đầu vào không hợp lệ (giờ ngược, giờ bằng nhau, ngày sai định dạng)
+  ---
+  duration_ms: 16.4446
+  type: 'test'
+  location: 'C:\\Users\\Admin\\Downloads\\homework-session-11-bank\\ex10\\app\\tests\\booking.test.js:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    201 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/homework-session-11-bank/ex10/app/tests/booking.test.js:44:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B04: từ chối nội dung rỗng hoặc chỉ chứa khoảng trắng theo đặc tả
+ok 4 - B04: từ chối nội dung rỗng hoặc chỉ chứa khoảng trắng theo đặc tả
+  ---
+  duration_ms: 23.7199
+  type: 'test'
+  ...
+# Subtest: B05: hủy một lịch đơn lẻ (độc lập) đổi trạng thái sang cancelled và mở lại khung giờ
+ok 5 - B05: hủy một lịch đơn lẻ (độc lập) đổi trạng thái sang cancelled và mở lại khung giờ
+  ---
+  duration_ms: 37.0081
+  type: 'test'
+  ...
+# Subtest: B06: tạo chuỗi lịch lặp hằng tuần hợp lệ và cộng đúng 7 ngày qua năm mới
+ok 6 - B06: tạo chuỗi lịch lặp hằng tuần hợp lệ và cộng đúng 7 ngày qua năm mới
+  ---
+  duration_ms: 16.3976
+  type: 'test'
+  ...
+# Subtest: B07: từ chối số tuần lặp ngoài khoảng 2..12 hoặc không phải số nguyên
+ok 7 - B07: từ chối số tuần lặp ngoài khoảng 2..12 hoặc không phải số nguyên
+  ---
+  duration_ms: 14.8181
+  type: 'test'
+  ...
+# Subtest: B08: trùng một phần tuần trả về 409 kèm danh sách ngày trùng và đặt được các tuần còn trống khi skipConflicts=true
+ok 8 - B08: trùng một phần tuần trả về 409 kèm danh sách ngày trùng và đặt được các tuần còn trống khi skipConflicts=true
+  ---
+  duration_ms: 27.9824
+  type: 'test'
+  ...
+# Subtest: B09: trùng toàn bộ tuần trả về 409 và không tạo thêm lịch nào
+ok 9 - B09: trùng toàn bộ tuần trả về 409 và không tạo thêm lịch nào
+  ---
+  duration_ms: 17.5134
+  type: 'test'
+  ...
+# Subtest: B10: hủy các buổi còn lại (following) giữ nguyên buổi trước và bỏ qua buổi sau đã hủy
+ok 10 - B10: hủy các buổi còn lại (following) giữ nguyên buổi trước và bỏ qua buổi sau đã hủy
+  ---
+  duration_ms: 37.2696
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1032.3888

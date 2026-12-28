@@ -1,0 +1,16 @@
+﻿TAP version 13
+# Subtest: B05: hủy một lịch đơn lẻ (độc lập) đổi trạng thái sang cancelled và mở lại khung giờ
+ok 1 - B05: hủy một lịch đơn lẻ (độc lập) đổi trạng thái sang cancelled và mở lại khung giờ
+  ---
+  duration_ms: 249.0126
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 538.9662
